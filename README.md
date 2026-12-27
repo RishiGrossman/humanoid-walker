@@ -1,5 +1,9 @@
 # Full-body humanoid learning to walk
 
+https://github.com/user-attachments/assets/0c336c4e-d4e7-4446-8cdb-ae37ed415cbf
+
+[Watch the full walk (MP4)](https://github.com/user-attachments/assets/0c336c4e-d4e7-4446-8cdb-ae37ed415cbf) · The humanoid walked 71.17 m in 60 seconds without falling in this evaluation (seed 10000).
+
 A real MuJoCo simulation with a neural network trained from scratch using PPO.
 The body has a torso, head, arms, and legs. There are no scripted footsteps or
 pretrained weights. The standard `Humanoid-v5` task starts upright, learns to
