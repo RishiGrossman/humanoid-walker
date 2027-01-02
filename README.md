@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/1eead906-a19f-4eba-9f9a-185238082ba9
 
 [Watch the MuJoCo recording (MP4)](https://github.com/user-attachments/assets/1eead906-a19f-4eba-9f9a-185238082ba9) · The humanoid walked 71.17 m in 60 seconds without falling in this evaluation (seed 10000).
 
-The humanoid starts upright and resets if it falls. I didn’t train it to get back up from the ground.
+It’s still **far from perfect**. I got the average speed almost exactly where I wanted it, but the gait still looks awkward at times. The video shows one run where it stayed upright for a minute. It starts on its feet, and if it falls, the simulation resets. I haven’t trained it to get back up on its own.
 
 ## Run it
 
