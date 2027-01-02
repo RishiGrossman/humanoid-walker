@@ -1,14 +1,18 @@
 # Full-body humanoid learning to walk
 
+I started this project in November 2026. I wanted to see if I could get a simulated humanoid to walk without explicitly programming how to take a step. I used MuJoCo for the physics and trained a neural network from scratch using PPO across eight parallel environments.
+
+The tricky part was defining what actually counts as walking. If I just rewarded forward velocity, the humanoid could get a good score with a pretty unnatural gait. I went through several versions of the reward function, experimenting with stride timing, arm swing and how much to penalize things like foot slippage.
+
+What I learned about reward design is that even something as simple as speed depends on how you score it. In V8, I gave the agent a bigger bonus the faster it moved, up to 3 m/s. In V9, I changed the reward to peak at 1.2 m/s because I wanted a normal walking pace. In the run below, it averaged 1.19 m/s.
+
+## Watch it walk
+
 https://github.com/user-attachments/assets/1eead906-a19f-4eba-9f9a-185238082ba9
 
 [Watch the MuJoCo recording (MP4)](https://github.com/user-attachments/assets/1eead906-a19f-4eba-9f9a-185238082ba9) · The humanoid walked 71.17 m in 60 seconds without falling in this evaluation (seed 10000).
 
-A real MuJoCo simulation with a neural network trained from scratch using PPO.
-The body has a torso, head, arms, and legs. There are no scripted footsteps or
-pretrained weights. The standard `Humanoid-v5` task starts upright, learns to
-balance and move forward, and resets after falling. It does not teach getting
-up from the ground or guarantee a human-looking gait.
+The humanoid starts upright and resets if it falls. I didn’t train it to get back up from the ground.
 
 ## Run it
 
