@@ -2,7 +2,7 @@
 
 I started this project in November 2026. I wanted to see if I could get a simulated humanoid to walk without explicitly programming how to take a step. I used MuJoCo for the physics and trained a neural network from scratch using PPO across eight parallel environments.
 
-The tricky part was defining what actually counts as walking. If I just rewarded forward velocity, the humanoid could get a good score with a pretty unnatural gait. I went through several versions of the reward function, experimenting with stride timing, arm swing and how much to penalize things like foot slippage.
+I could reward the humanoid for moving forward, but that still left it free to shuffle, slide or hop its way across the floor. I went through several versions of the reward function, experimenting with stride timing, arm swing and how much to penalize things like foot slippage.
 
 What I learned about reward design is that even something as simple as speed depends on how you score it. In V8, I gave the agent a bigger bonus the faster it moved, up to 3 m/s. In V9, I changed the reward to peak at 1.2 m/s because I wanted a normal walking pace. In the run below, it averaged 1.19 m/s.
 
